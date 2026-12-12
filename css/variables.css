@@ -1,0 +1,66 @@
+:root {
+    /* Colors */
+    --color-deep-forest: #17251f;
+    --color-mineral-white: #f2f0e7;
+    --color-sage-green: #7d8c78;
+    --color-terracotta: #ab6447;
+    --color-limestone: #c7c2b3;
+
+    /* Spacing */
+    --space-4: 4px;
+    --space-8: 8px;
+    --space-16: 16px;
+    --space-24: 24px;
+    --space-32: 32px;
+    --space-48: 48px;
+    --space-64: 64px;
+    --space-80: 80px;
+    --space-96: 96px;
+    --space-128: 128px;
+
+    /* Font Family */
+    --font-heading: "Cormorant Garamond", serif;
+    --font-body: "DM Sans", sans-serif;
+
+    /* Font Sizes */
+    --font-size-display: 96px;
+    --font-size-h1: 72px;
+    --font-size-h2: 56px;
+    --font-size-h3: 40px;
+    --font-size-body-large: 20px;
+    --font-size-body: 16px;
+    --font-size-button: 14px;
+    --font-size-nav: 14px;
+    --font-size-caption: 12px;
+
+    /* Font Weights */
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+    /* Line Heights */
+    --line-height-display: 1;
+    --line-height-h1: 1.1;
+    --line-height-h2: 1.1;
+    --line-height-h3: 1.2;
+    --line-height-body-large: 1.5;
+    --line-height-body: 1.6;
+    --line-height-button: 1.2;
+    --line-height-navigation: 1.4;
+    --line-height-caption: 1.4;
+
+    /* Letter Spacing */
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-narrow: -0.01em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-button: 0.04em;
+    --letter-spacing-caption: 0.06em;
+    --letter-spacing-logo: 0.08em;
+
+    /* Layout */
+    --container-max-width: 1440px;
+    --container-padding: 80px;
+    --header-height: 104px;
+    --grid-columns: 12;
+    --grid-gutter: 24px;
+}
