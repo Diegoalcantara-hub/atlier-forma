@@ -67,8 +67,8 @@ body {
     color: var(--color-deep-forest);
     background-color: transparent;
 
-    transition: background-color 0.25 ease,
-    color 0.25 ease;
+    transition: background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 .contact-button:hover{
