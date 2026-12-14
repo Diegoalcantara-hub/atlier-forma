@@ -1,5 +1,9 @@
 /* Global Styles */
 
+html {
+    scroll-padding-top: calc(var(--header-height) + var(--space-16));
+}
+
 body {
     font-family: var(--font-body);
     font-size: var(--font-size-body);
@@ -11,13 +15,29 @@ body {
 }
 
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     height: var(--header-height);
     padding: 0 var(--container-padding);
+
     border-bottom: 1px solid var(--color-limestone);
     background-color: var(--color-mineral-white);
+}
+
+@supports (backdrop-filter: blur(12px)) {
+    .header {
+        background-color: color-mix(in srgb,
+                var(--color-mineral-white) 94%,
+                transparent);
+
+        backdrop-filter: blur(12px);
+    }
 }
 
 /* Logo */
@@ -30,6 +50,13 @@ body {
     color: var(--color-deep-forest);
 }
 
+.logo:focus-visible,
+.navigation a:focus-visible,
+.contact-button:focus-visible {
+    outline: 2px solid var(--color-deep-forest);
+    outline-offset: 6px;
+}
+
 /* Navigation */
 .navigation ul {
     display: flex;
@@ -38,18 +65,37 @@ body {
 }
 
 .navigation a {
+    position: relative;
+
     font-size: var(--font-size-nav);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-navigation);
 
-    transition: color 0.25s ease;
+}
+
+/* Navigation Indicator */
+.navigation a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 100%;
+    height: 1px;
+
+    background-color: var(--color-terracotta);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform var(--motion-normal) var(--ease-out);
 }
 
 /* Header Interactions */
-.navigation a:hover {
-    color: var(--color-terracotta);
-
-
+.navigation a:hover::after,
+.navigation a:focus-visible::after {
+    transform: scaleX(1);
 }
 
 .contact-button {
@@ -68,13 +114,19 @@ body {
     color: var(--color-deep-forest);
     background-color: transparent;
 
-    transition: background-color 0.25s ease,
-        color 0.25s ease;
+    transition: background-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-normal) var(--ease-out);
 }
 
 .contact-button:hover {
     background-color: var(--color-deep-forest);
     color: var(--color-mineral-white);
+}
+
+.contact-button:active {
+    transform: scale(var(--scale-press));
+    transition-duration: var(--motion-instant);
 }
 
 .hero {
@@ -133,6 +185,7 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: var(--space-16);
 
     padding: var(--space-16) var(--space-24);
 
@@ -146,17 +199,38 @@ body {
 
     border: 1px solid transparent;
 
-    transition: background-color 0.3s ease;
+    transition: background-color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-normal) var(--ease-out);
 }
 
 .hero-button:hover {
     background-color: var(--color-limestone);
 }
 
+.hero-button:active {
+    transform: scale(var(--scale-press));
+    transition-duration: var(--motion-instant);
+}
+
 .hero-button:focus-visible {
     outline: 2px solid var(--color-mineral-white);
     outline-offset: 4px;
 }
+/* Hero Button Icon */ 
+.hero-button-icon {
+    display: inline-block;
+
+    font-size: 20px;
+    line-height: 1;
+
+    transition: transform var(--motion-normal) var(--ease-out);
+}
+
+.hero-button:hover .hero-button-icon,
+.hero-button:focus-visible .hero-button-icon {
+    transform: translateX(var(--motion-distance-xs));
+}
+
 
 /* Hero Image */
 .hero-image {
@@ -188,13 +262,13 @@ body {
     opacity: 0;
     transform: scale(1);
 
-    transition: opacity 1.2s ease,
-        transform 7s ease;
+    transition: opacity var(--motion-slow) var(--ease-standard),
+        transform var(--motion-zoom) var(--ease-in-out);
 }
 
 .carousel-image.active {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(var(--scale-image));
 }
 
 .carousel-info {
@@ -235,8 +309,9 @@ body {
     color: var(--color-limestone);
     border: 1px solid var(--color-sage-green);
 
-    transition: background-color 0.25s ease,
-        color 0.25s ease;
+    transition: background-color var(--motion-fast) var(--ease-standard),
+        color var(--motion-fast) var(--ease-standard),
+        transform var(--motion-normal) var(--ease-out);
 }
 
 .carousel-controls button:hover {
@@ -244,9 +319,54 @@ body {
     color: var(--color-deep-forest);
 }
 
+.carousel-controls button:active {
+    transform: scale(var(--scale-press));
+    transition-duration: var(--motion-instant);
+}
+
 .carousel-controls button:focus-visible {
     outline: 2px solid var(--color-mineral-white);
     outline-offset: 4px;
+}
+
+/* Hero Entrance Animation */
+
+@keyframes hero-reveal {
+    from {
+        opacity: 0.85;
+        transform: translateY(var(--motion-distance-sm));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero Motion */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-content {
+        animation: hero-reveal var(--motion-reveal) var(--ease-out);
+    }
+}
+
+/* Scroll Reveal Animation */
+
+@keyframes scroll-reveal {
+    from {
+        opacity: 0.85;
+        transform: translateY(var(--motion-distance-md));
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-reveal].is-visible {
+        animation: scroll-reveal var(--motion-reveal) var(--ease-out);
+    }
 }
 
 /* Reduced Motion */
@@ -258,6 +378,31 @@ body {
     }
 
     .carousel-image.active {
+        transform: none;
+    }
+
+    .contact-button,
+    .hero-button,
+    .carousel-controls button {
+        transition: none;
+    }
+
+    .contact-button:active,
+    .hero-button:active,
+    .carousel-controls button:active {
+        transform: none;
+    }
+
+    .navigation a::after {
+        transition: none;
+    }
+
+    .hero-button-icon {
+        transition: none;
+    }
+
+    .hero-button:hover .hero-button-icon,
+    .hero-button:focus-visible .hero-button-icon {
         transform: none;
     }
 }

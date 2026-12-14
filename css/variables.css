@@ -63,4 +63,34 @@
     --header-height: 104px;
     --grid-columns: 12;
     --grid-gutter: 24px;
+
+    /* Motion - Duration */
+    --motion-instant: 100ms;
+    --motion-fast: 200ms;
+    --motion-normal: 300ms;
+    --motion-slow: 500ms;
+    --motion-reveal: 600ms;
+    --motion-cinematic: 1200ms;
+    --motion-zoom: 7000ms;
+
+    /* Motion - Easing */
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.4, 0, 1, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-linear: linear;
+
+    /* Motion - Scale */
+    --scale-press: 0.97;
+    --scale-hover: 1.02;
+    --scale-image: 1.04;
+
+    /* Motion - Distance */
+    --motion-distance-xs: 4px;
+    --motion-distance-sm: 8px;
+    --motion-distance-md: 16px;
+    --motion-distance-lg: 24px;
+
+
+
 }

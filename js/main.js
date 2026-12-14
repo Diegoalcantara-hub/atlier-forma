@@ -3,10 +3,13 @@
 const slides = document.querySelectorAll(".carousel-image");
 const projectName = document.querySelector("#project-name");
 const carouselCounter = document.querySelector("#carousel-counter");
+const carouselRegion = document.querySelector(".hero-image");
 
 const prevButton = document.querySelector(".carousel-prev");
 const nextButton = document.querySelector(".carousel-next");
 const toggleButton = document.querySelector(".carousel-toggle");
+
+const carousel = document.querySelector(".carousel");
 
 const projects = [
     "CASA HORIZONTE",
@@ -55,18 +58,19 @@ function prevSlide() {
 /* Automatic Playback */
 
 let carouselInterval = null;
+let isHovering = carousel.matches(":hover");
 
-if (isPlaying) {
-    carouselInterval = setInterval(nextSlide, 6000);
-} else {
+if (!isPlaying) {
     toggleButton.textContent = "▶";
     toggleButton.setAttribute("aria-label", "Retomar reprodução automática");
 }
 
+
+
 function resetInterval() {
     clearInterval(carouselInterval);
 
-    if (isPlaying) {
+    if (isPlaying && !isHovering && !document.hidden) {
         carouselInterval = setInterval(nextSlide, 6000);
     }
 }
@@ -103,5 +107,64 @@ prevButton.addEventListener("click", function () {
 
 toggleButton.addEventListener("click", togglePlayback);
 
+/* Carousel Interactions */
+
+carousel.addEventListener("mouseenter", function () {
+    isHovering = true;
+    resetInterval();
+});
+
+carousel.addEventListener("mouseleave", function (){
+    isHovering = false;
+    resetInterval();
+});
+
+/* Page Visibility */
+document.addEventListener("visibilitychange", function (){
+    resetInterval();
+});
+
+/* Keyboard Accessibility */
+
+carouselRegion.addEventListener("focusin", function (event) {
+    if (
+        isPlaying &&
+        event.target.matches(":focus-visible") &&
+        !carouselRegion.contains(event.relatedTarget)
+    ) {
+        togglePlayback();
+    }
+});
+
+/* Initialization */
 showSlide(0);
+resetInterval();
+
+/* Scroll Reveal System */
+const revealElements = document.querySelectorAll("[data-reveal]");
+
+if (!prefersReducedMotion && "IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if(entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+            });
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    revealElements.forEach(function (element) {
+        revealObserver.observe(element);
+    });
+}
 
