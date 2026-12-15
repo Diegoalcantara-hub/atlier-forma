@@ -1,6 +1,7 @@
 /* Global Styles */
 
 html {
+    scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-height) + var(--space-16));
 }
 
@@ -12,6 +13,7 @@ body {
 
     background-color: var(--color-mineral-white);
     color: var(--color-deep-forest);
+
 }
 
 .header {
@@ -216,7 +218,8 @@ body {
     outline: 2px solid var(--color-mineral-white);
     outline-offset: 4px;
 }
-/* Hero Button Icon */ 
+
+/* Hero Button Icon */
 .hero-button-icon {
     display: inline-block;
 
@@ -336,6 +339,7 @@ body {
         opacity: 0.85;
         transform: translateY(var(--motion-distance-sm));
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -405,4 +409,180 @@ body {
     .hero-button:focus-visible .hero-button-icon {
         transform: none;
     }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .project-image img {
+        transition: transform var(--motion-reveal) var(--ease-out);
+    }
+
+    .project-image:hover img {
+        transform: scale(var(--scale-hover));
+    }
+}
+
+/* PROJECTS SECTION */
+
+.projects {
+    padding: var(--space-128) var(--container-padding);
+
+    background-color: var(--color-mineral-white);
+    color: var(--color-deep-forest);
+}
+
+.projects-container {
+    max-width: var(--container-max-width);
+    margin: auto;
+}
+
+/* Projects Header */
+
+.projects-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-24);
+
+    margin-bottom: var(--space-80);
+}
+
+/* Section Caption */
+.section-caption {
+    font-size: var(--font-size-caption);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-caption);
+
+    color: var(--color-terracotta);
+}
+
+
+/* Projects Title */
+
+.projects-title {
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 5.5vw, var(--font-size-h1));
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-h1);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.projects-title span {
+    display: block;
+    font-style: italic;
+    color: var(--color-terracotta);
+}
+
+/* Projects Description */
+.projects-description {
+    max-width: 520px;
+
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-body-large);
+}
+
+/* Projects Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns),
+            minmax(0, 1fr));
+
+    column-gap: var(--grid-gutter);
+    row-gap: var(--space-96);
+    align-items: start;
+}
+
+/* Project Cards */
+.project-card {
+    min-width: 0;
+}
+
+.project-card--wide {
+    grid-column: span 7;
+}
+
+.project-card--narrow {
+    grid-column: span 5;
+}
+
+/* Project Figure */
+
+.project-figure {
+    margin: 0;
+}
+
+/* Project Image */
+
+.project-image {
+    overflow: hidden;
+    background-color: var(--color-limestone);
+}
+
+.project-card--wide .project-image {
+    aspect-ratio: 4 / 3;
+}
+
+.project-card--narrow .project-image {
+    aspect-ratio: 4 / 5;
+}
+
+.project-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.project-info {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-24);
+
+    padding: var(--space-24) 0;
+
+    border-bottom: 1px solid var(--color-limestone);
+}
+
+.project-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+/* Project Title */
+
+.project-title {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-h3);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+
+/* Project Category */
+
+.project-category {
+    font-size: var(--font-size-nav);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-body);
+
+    color: var(--color-deep-forest);
+}
+
+/* Project Number */
+.project-number {
+    font-family: var(--font-heading);
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-h3);
+
+    color: var(--color-terracotta);
 }
